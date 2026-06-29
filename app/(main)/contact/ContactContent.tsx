@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Mail, Phone, Clock, MessageSquare, Send, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { submitContact } from '@/lib/api';
+import emailjs from '@emailjs/browser';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -19,10 +19,26 @@ export default function ContactContent() {
     e.preventDefault();
     setLoading(true);
     try {
-      await submitContact(formData);
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_l5lxytq';
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_lm7yzfk';
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '8F3Ry9rteyNtq0K8R';
+
+      const templateParams = {
+        // Keys must match the variables used in your EmailJS template
+        full_name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        time: new Date().toLocaleString(),
+      };
+
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+
       toast.success("Message sent! We'll get back to you soon.");
       setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch {
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error('EmailJS error', err);
       toast.error('Failed to send. Please try again.');
     } finally {
       setLoading(false);

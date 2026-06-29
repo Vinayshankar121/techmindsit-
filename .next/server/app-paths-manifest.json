@@ -1,5 +1,12 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js",
+  "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
   "/(main)/page": "app/(main)/page.js",
+  "/(main)/careers/page": "app/(main)/careers/page.js",
+  "/(main)/contact/page": "app/(main)/contact/page.js",
   "/(main)/about/page": "app/(main)/about/page.js",
-  "/(main)/services/page": "app/(main)/services/page.js"
+  "/(main)/services/page": "app/(main)/services/page.js",
+  "/(main)/services/[slug]/page": "app/(main)/services/[slug]/page.js"
 }

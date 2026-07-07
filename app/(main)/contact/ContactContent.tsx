@@ -148,15 +148,23 @@ export default function ContactContent() {
       </section>
 
       {/* Map */}
+      {/* Map */}
       <section className="py-20 bg-background" aria-label="Location map">
         <div className="container mx-auto px-4">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-8">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="text-center mb-8"
+          >
             <h2 className="text-2xl font-bold text-foreground">Find Us</h2>
           </motion.div>
+
           <div className="rounded-2xl overflow-hidden border border-border h-[400px]">
             <iframe
-              title="Tech minds IT Solutions Location"
-              src="https://www.google.com/maps?q=Tech+minds,+Nellore,+Andhra+Pradesh&output=embed"
+              title="Tech Minds IT Solutions Location"
+              src="https://www.google.com/maps?q=Tech+Minds+IT+Solutions,+Nellore,+Andhra+Pradesh&output=embed"
               className="w-full h-full"
               style={{ border: 0 }}
               loading="lazy"
@@ -164,17 +172,19 @@ export default function ContactContent() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+
           <div className="flex justify-center gap-4 mt-4">
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=14.4508553,79.9880129"
+              href="https://www.google.com/maps/search/?api=1&query=Tech+Minds+IT+Solutions+Nellore"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 gradient-primary text-primary-foreground rounded-xl font-semibold text-sm hover:opacity-90 transition-opacity"
             >
               🚗 Get Directions
             </a>
+
             <a
-              href="https://www.google.com/maps/place/Tech+minds/@14.4346802,69.962226,5z/data=!4m10!1m2!2m1!1stechminds!3m6!1s0x3a4c8d472299d6b3:0x6a7c9bb5ea6358df!8m2!3d14.4508553!4d79.9880129!15sCgl0ZWNobWluZHOSARJhZHZlcnRpc2luZ19hZ2VuY3ngAQA!16s%2Fg%2F11n56r6pz8?entry=ttu&g_ep=EgoyMDI2MDQyMi4wIKXMDSoASAFQAw%3D%3D"
+              href="https://www.google.com/maps/search/?api=1&query=Tech+Minds+IT+Solutions+Nellore"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 border border-border text-foreground rounded-xl font-semibold text-sm hover:bg-secondary transition-colors"

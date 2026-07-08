@@ -104,7 +104,7 @@ export default function HomeContent() {
             Your Vision
             <br />
             <span className="text-gradient-primary">
-              <TextType 
+              <TextType
                 text={["Our Technology", "Our Design", "Our Strategy", "Your Success"]}
                 typingSpeed={75}
                 pauseDuration={1500}
@@ -249,31 +249,7 @@ export default function HomeContent() {
       </section>
 
       {/* Stats */}
-      <section className="py-16 gradient-stats relative overflow-hidden" aria-label="Company stats">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, hsl(0 0% 100%) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-            {[
-              { num: 4, suffix: '', label: 'Core Services' },
-              { num: 8, suffix: '+', label: 'Internship Programs' },
-              { num: 10, suffix: '+', label: 'Growing Team' },
-              { num: 0, special: '∞', label: 'Ambition & Energy' },
-            ].map((stat) => (
-              <motion.div key={stat.label} variants={fadeUp} className="text-primary-foreground">
-                <div className="text-4xl md:text-5xl font-bold flex items-center justify-center">
-                  {stat.special ? stat.special : (
-                    <>
-                      <CountUp from={0} to={stat.num} duration={2} />
-                      {stat.suffix}
-                    </>
-                  )}
-                </div>
-                <div className="text-sm mt-2 opacity-80">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+
 
       {/* Portfolio */}
       <section className="py-24 bg-background" aria-label="Portfolio">

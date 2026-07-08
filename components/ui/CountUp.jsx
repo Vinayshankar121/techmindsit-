@@ -17,9 +17,13 @@ export default function CountUp({
 }) {
   const ref = useRef(null);
   const motionValue = useMotionValue(direction === 'down' ? to : from);
+  const safeDuration =
+    typeof duration === 'number' && Number.isFinite(duration) && duration > 0
+      ? duration
+      : 2;
 
-  const damping = 20 + 40 * (1 / duration);
-  const stiffness = 100 * (1 / duration);
+  const damping = 20 + 40 * (1 / safeDuration);
+  const stiffness = 100 * (1 / safeDuration);
 
   const springValue = useSpring(motionValue, {
     damping,
@@ -79,7 +83,7 @@ export default function CountUp({
         () => {
           if (typeof onEnd === 'function') onEnd();
         },
-        delay * 1000 + duration * 1000
+        delay * 1000 + safeDuration * 1000
       );
 
       return () => {
@@ -87,7 +91,7 @@ export default function CountUp({
         clearTimeout(durationTimeoutId);
       };
     }
-  }, [isInView, startWhen, motionValue, direction, from, to, delay, onStart, onEnd, duration]);
+  }, [isInView, startWhen, motionValue, direction, from, to, delay, onStart, onEnd, safeDuration]);
 
   useEffect(() => {
     const unsubscribe = springValue.on('change', latest => {
